@@ -4,6 +4,20 @@ Sistema Web da Via Rápida Mercado (Balneário Camboriú, SC): mostra aos client
 
 Projeto de extensão da disciplina de Programação Web, Univali, 2026. Autor: Gabriel Almeida Buzzi. Orientador: Prof. Dr. Jhonatan Alves.
 
+## Links
+
+| | Endereço |
+| --- | --- |
+| Site (clientes) | https://rtrgb.github.io/via-rapida-mercado/ |
+| Painel da loja | https://rtrgb.github.io/via-rapida-mercado/login.html |
+| Repositório | https://github.com/rtrgb/via-rapida-mercado |
+
+O front-end está no GitHub Pages e o back-end no Supabase. O navegador fala direto com o Supabase pela biblioteca `supabase-js`, usando a URL do projeto e a chave pública (anon) que estão em `js/config.js`. O que o visitante pode fazer é limitado pelas regras de acesso do banco (RLS e funções); o resto exige login da loja. O e-mail do aviso sai por uma Edge Function do Supabase (`avisar`), que chama o Brevo.
+
+## Sobre a Via Rápida Mercado
+
+Mercado de bairro (MEI) na Rua 1400, 429, Balneário Camboriú (SC), em frente à Paróquia Santa Inês, aberto das 6h às 22h. O pão francês feito na loja é o produto mais procurado, e o problema levantado com a dona foi que o cliente vinha até a loja sem saber se ainda tinha pão. O sistema mostra a situação do balcão em tempo real, avisa por e-mail quando sai fornada, deixa reservar e dá à loja controle de fornadas, vendas e desperdício.
+
 ## Tecnologias
 
 - **Front-end:** HTML, CSS e JavaScript, sem framework. Hospedado no GitHub Pages.
@@ -33,10 +47,22 @@ js/aviso.js, js/cancelar.js, js/reserva.js, js/minha-reserva.js
 js/auth.js                  sessão da loja (protege o painel)
 js/login.js, js/senha.js, js/painel.js, js/reservas.js, js/relatorios.js, js/qrcode.js
 supabase/schema.sql         script do banco: tabelas, regras, funções e permissões
+supabase/seed-demo.sql      dados de demonstração (14 dias), só para teste local
 supabase/functions/avisar/  envio do aviso "tem pão" por e-mail (Edge Function)
+supabase/functions/avisar/.env.example  variáveis (secrets) da função
 ```
 
+Front-end na raiz (páginas, `css/`, `js/`, `logo/`); back-end em `supabase/` (banco e função de e-mail).
+
 ## Como rodar localmente
+
+Não há dependências para instalar nem build: são páginas estáticas. Só é preciso Node.js para o servidor local (ou qualquer outro servidor estático).
+
+```bash
+git clone https://github.com/rtrgb/via-rapida-mercado.git
+cd via-rapida-mercado
+npx serve .          # abre em http://localhost:3000
+```
 
 1. Crie um projeto gratuito em https://supabase.com.
 2. No Supabase, abra **SQL Editor**, cole todo o conteúdo de `supabase/schema.sql` e clique em **Run**. O script pode ser rodado mais de uma vez.
@@ -54,7 +80,25 @@ Para entrar no painel (`login.html`), crie o usuário da loja em **Authenticatio
 
 O link vale uma vez e expira em 1 hora. Ao salvar a senha nova, a loja entra direto no painel.
 
-Para testar a página com pão disponível, insira uma fornada no **Table Editor** do Supabase (tabela `fornada`, `produto_id = 1`, `quantidade = 45`).
+### Popular o banco
+
+- `schema.sql` já cria o produto "Pão francês" (próxima fornada 07:30).
+- Para ver os relatórios com dados, rode `supabase/seed-demo.sql` no SQL Editor: cria 14 dias de fornadas, vendas e reservas retiradas. **Só em um banco de teste**: o script se recusa a rodar se já houver fornadas.
+- Para testar a página com pão disponível, entre no painel e registre uma fornada.
+
+### Variáveis de ambiente
+
+| Onde | Variável | O que é |
+| --- | --- | --- |
+| `js/config.js` | `SUPABASE_URL` | URL do projeto Supabase (pública) |
+| `js/config.js` | `SUPABASE_ANON_KEY` | chave anon (pública por natureza; a proteção está no RLS) |
+| Secrets da Edge Function | `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `SITE_URL` | ver `supabase/functions/avisar/.env.example` |
+
+A `service_role` e a chave do Brevo nunca vão para o código.
+
+### Usuário de teste
+
+O painel controla os dados reais da loja, por isso as credenciais de demonstração não ficam neste repositório público: foram enviadas ao professor junto com a entrega. Para rodar localmente, crie o seu usuário em **Authentication > Users > Add user** (marque "Auto Confirm User").
 
 ### Envio de e-mail (opcional para rodar localmente)
 
@@ -106,7 +150,8 @@ O front-end é publicado pelo GitHub Pages (Settings > Pages > Branch: `main`, p
 - [x] Logo da Via Rápida Mercado (cabeçalho, ícones, prévia do link e cartaz do QR Code)
 - [x] Esqueci a senha no login (link por e-mail e senha nova)
 - [x] Todos os erros em português; sessão expirada volta ao login com aviso
-- [ ] Apresentação para a dona (23 a 27/11/2026) e ajustes depois do feedback dela
+- [x] README de entrega: links, variáveis de ambiente, dados de demonstração e usuário de teste
+- [ ] Apresentação para a dona (30/11/2026) e ajustes depois do feedback dela
 - [ ] Entrega final (02/12/2026)
 
 ### Próximos passos

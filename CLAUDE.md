@@ -4,8 +4,8 @@ Sistema Web do projeto de extensão de Programação Web (Univali, 2026). Autor:
 Parceira: Via Rápida Mercado (Rua 1400, 429, Balneário Camboriú), dona Sra. Alaides de Quadros Ribeiro.
 
 ## Prazos
-- Apresentação do sistema para a dona: semana de 23 a 27/11/2026.
-- Entrega final da M3: 02/12/2026.
+- Apresentação do sistema para a dona: 30/11/2026.
+- Entrega final da M3 e defesa em aula: 02/12/2026.
 
 ## Stack
 - HTML, CSS e JS puros, sem framework e sem build. GitHub Pages (branch main, raiz).

@@ -119,7 +119,7 @@ O front-end é publicado pelo GitHub Pages (Settings > Pages > Branch: `main`, p
 | Balcão = fornada atual (feitos + sobra) - vendas - reservas ativas (RN02) | `calc_balcao` |
 | Acabou quando o balcão zera (RN03) | gatilho de `venda` |
 | Reserva só com estoque e de 1 a 10 pães (RN05, RN06) | `criar_reserva` |
-| Reserva expira 60 min após a fornada (RN07) | `expirar_reservas`; o prazo volta em `criar_reserva` |
+| Reserva expira 60 min após a fornada, ou após a reserva se ela for feita depois (RN07) | `prazo_reserva` e `expirar_reservas`; o prazo volta em `criar_reserva` |
 | Cliente consulta, altera (1 a 10, com estoque) ou cancela a reserva | `minhas_reservas`, `alterar_reserva`, `cancelar_reserva` |
 | Aviso de situação não confirmada após 2 h (RN11) | `disponibilidade` |
 | Não vender mais do que há no balcão | gatilho `venda_check` |

@@ -26,7 +26,7 @@ Parceira: Via Rápida Mercado (Rua 1400, 429, Balneário Camboriú), dona Sra. A
 
 ## Requisitos (resumo)
 - RN02 balcão = fornada atual - vendas - reservas aguardando/retiradas. RN03 acaba quando o balcão zera.
-- RN05/RN06 reserva só com estoque, de 1 a 10 pães. RN07 reserva expira 60 min após a fornada.
+- RN05/RN06 reserva só com estoque, de 1 a 10 pães. RN07 reserva expira 60 min após a fornada (ou após a reserva, se feita depois; `prazo_reserva`).
 - RN09 alerta com 10 ou menos. RN10 cancelar inscrição apaga os dados. RN11 "não confirmada" após 2 h sem atualização.
 - RF07 aviso por e-mail: 1 envio por vez que o pão fica disponível, mínimo 30 min entre envios (`reivindicar_aviso`).
 - RF16 a RF19 relatórios: vendas = balcão + reservas retiradas (`relatorio_vendas`). RF21 QR Code. RF22 CSV.

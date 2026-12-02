@@ -42,7 +42,7 @@
     $('ok-codigo').textContent = r.codigo;
     $('ok-qtd').textContent = `${qtd} ${qtd === 1 ? 'pão' : 'pães'}`;
     $('ok-fornada').textContent = proxima ? (proximaHora ? `Próxima, às ${proximaHora}` : 'Próxima') : 'Agora';
-    // RN07: 60 min após a fornada
+    // RN07: 60 min após a fornada (ou após a reserva, se feita depois)
     $('ok-prazo').textContent = r.prazo
       ? 'Até ' + new Date(r.prazo).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
       : 'Até 60 min após a fornada sair';

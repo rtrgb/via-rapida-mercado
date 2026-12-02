@@ -235,13 +235,19 @@ drop trigger if exists fornada_update on fornada;
 create trigger fornada_update after update of quantidade on fornada
   for each row execute function on_fornada_update();
 
--- reserva q nao retirou em 60min volta pra venda (RN07)
+-- prazo de retirada (RN07): 60 min apos a fornada; reserva feita depois da fornada ganha 60 min a partir dela
+create or replace function prazo_reserva(p_fornada timestamptz, p_reserva timestamptz) returns timestamptz
+language sql immutable as $$
+  select greatest(p_fornada, p_reserva) + interval '60 minutes'
+$$;
+
+-- reserva q nao retirou no prazo volta pra venda (RN07)
 create or replace function expirar_reservas() returns void
 language sql security definer set search_path = public as $$
   update reserva r set status = 'expirada', atualizada_em = now()
     from fornada f
    where r.fornada_id = f.id and r.status = 'aguardando'
-     and f.criada_em < now() - interval '60 minutes';
+     and prazo_reserva(f.criada_em, r.criada_em) < now();
 $$;
 
 -- FUNCOES PUBLICAS
@@ -292,7 +298,7 @@ begin
     if v_situacao <> 'tem' or v_fornada is null or v_balcao < p_quantidade then
       raise exception 'Só há % pães no balcão. Reserve menos ou da próxima fornada.', greatest(coalesce(v_balcao, 0), 0);
     end if;
-    select f.criada_em + interval '60 minutes' into v_prazo from fornada f where f.id = v_fornada;
+    select prazo_reserva(f.criada_em, now()) into v_prazo from fornada f where f.id = v_fornada;
   end if;
 
   loop
@@ -322,7 +328,7 @@ begin
   perform expirar_reservas();
   return query
   select r.codigo, r.quantidade, r.status, r.fornada_id is null,
-         f.criada_em + interval '60 minutes', r.criada_em
+         prazo_reserva(f.criada_em, r.criada_em), r.criada_em
     from reserva r left join fornada f on f.id = r.fornada_id
    where norm_contato(r.contato) = v
      and (r.status = 'aguardando' or r.criada_em > now() - interval '1 day')

@@ -151,7 +151,7 @@ O front-end é publicado pelo GitHub Pages (Settings > Pages > Branch: `main`, p
 - [x] Esqueci a senha no login (link por e-mail e senha nova)
 - [x] Todos os erros em português; sessão expirada volta ao login com aviso
 - [x] README de entrega: links, variáveis de ambiente, dados de demonstração e usuário de teste
-- [ ] Apresentação para a dona (30/11/2026) e ajustes depois do feedback dela
+- [x] Apresentação para a dona (30/11/2026): questionário com nota 10 e e-mail de feedback enviado ao professor
 - [ ] Entrega final (02/12/2026)
 
 ### Próximos passos
